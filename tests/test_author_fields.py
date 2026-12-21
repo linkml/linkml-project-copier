@@ -46,6 +46,7 @@ def test_config_escapes_author(tmp_path):
 @pytest.mark.skipif(shutil.which("just") is None, reason="just is not installed")
 @pytest.mark.parametrize("full_name", ['Ann "$HOME" Brien', "Ann \\x Brien", "Ünï 🚀"])
 def test_just_reads_author(tmp_path, full_name):
+    """just's dotenv loader reads the escaped author back unchanged."""
     project = generate_project(tmp_path / "project", {"full_name": full_name})
 
     show_author = "import json, os; print(json.dumps(os.environ['LINKML_SCHEMA_AUTHOR']))"
